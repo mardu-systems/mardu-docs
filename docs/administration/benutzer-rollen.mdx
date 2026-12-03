@@ -21,22 +21,23 @@ Benutzergruppen**.
 
 Du brauchst die Leseberechtigung für Benutzer und folgende aufgabenbezogene Rechte:
 
-| Aufgabe                                                                | Benötigte Rechte                                                  |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Benutzer anlegen oder einladen                                         | Benutzer anlegen                                                  |
-| Profildaten ändern, Registrierungen freigeben oder Konten deaktivieren | Benutzer bearbeiten                                               |
-| Direkte Rollen zuweisen                                                | Benutzerrollen ansehen und bearbeiten; Rollen ansehen             |
-| Gruppenmitgliedschaften ändern                                         | Benutzergruppen ansehen; Gruppenmitglieder ansehen und bearbeiten |
-| 2FA-Vorgabe ändern, 2FA oder einen Passkey deaktivieren                | Benutzer bearbeiten                                               |
-| Zugangsmetriken ansehen                                                | Zugänge ansehen                                                   |
-| Benutzer löschen                                                       | Benutzer löschen                                                  |
+| Aufgabe                                                                                           | Benötigte Rechte                                                  |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Benutzer anlegen oder einladen                                                                    | Benutzer anlegen                                                  |
+| Profildaten ändern, Einladungen erneut senden, Registrierungen freigeben oder Konten deaktivieren | Benutzer bearbeiten                                               |
+| Direkte Rollen zuweisen                                                                           | Benutzerrollen ansehen und bearbeiten; Rollen ansehen             |
+| Gruppenmitgliedschaften ändern                                                                    | Benutzergruppen ansehen; Gruppenmitglieder ansehen und bearbeiten |
+| 2FA-Vorgabe ändern, 2FA oder einen Passkey deaktivieren                                           | Benutzer bearbeiten                                               |
+| Zugangsmetriken ansehen                                                                           | Zugänge ansehen                                                   |
+| Benutzer löschen                                                                                  | Benutzer löschen                                                  |
 
 Für Einladungen und andere E-Mails muss der Maildienst eingerichtet sein. Zusätzliche Rechte für die Übersicht aller Berechtigungen stehen beim jeweiligen Ablauf.
 
 ## Benutzer einladen und anlegen
 
 Das Beispiel zeigt das fiktive Konto **Lina Berger**. Du kannst eine Einladung
-senden oder ein Initialpasswort vergeben.
+senden oder ein Initialpasswort vergeben. Einladungen sind auch möglich, wenn die
+öffentliche Selbstregistrierung deaktiviert ist.
 
 <Steps>
   <Step>
@@ -60,10 +61,9 @@ senden oder ein Initialpasswort vergeben.
 
     <Tabs items={['Mit Einladung', 'Mit Passwort']}>
       <Tab value="Mit Einladung">
-        **Einladung per E-Mail senden** ist voreingestellt. Die Person legt ihr Passwort selbst fest;
-        anschließend musst du das [Konto freigeben](#einladung-abschlie%C3%9Fen-und-konto-freigeben).
-
-        ![Benutzer hinzufügen mit den Angaben für Lina Berger und ausgewählter Einladung.](./bilder/benutzer-anlegen-einladung.png)
+        **Einladung per E-Mail senden** ist voreingestellt. Damit gibst du das Konto vorab frei.
+        Die Person legt ihr Passwort über den Einladungslink selbst fest und erhält nach der
+        Annahme Zugriff. Eine weitere Freigabe ist nicht erforderlich.
 
       </Tab>
       <Tab value="Mit Passwort">
@@ -73,8 +73,6 @@ senden oder ein Initialpasswort vergeben.
         es ihr über euren vorgesehenen Weg.
 
         Das Konto wird aktiv angelegt. Eine E-Mail-Bestätigung kann je nach Anmelderichtlinie erforderlich sein.
-
-        ![Passwortanlage mit Bestätigungsfeld und erzwungener Änderung bei der ersten Anmeldung.](./bilder/benutzer-anlegen-passwort.png)
 
       </Tab>
     </Tabs>
@@ -88,21 +86,62 @@ senden oder ein Initialpasswort vergeben.
   </Step>
 </Steps>
 
-**Ergebnis:** Das Konto erscheint in der Benutzerliste und erhält die Rolle **Basic**. Bei einer Einladung bleibt es bis zum Abschluss der Einladung und der Freigabe inaktiv. Eine erfolgreiche Anlage bestätigt nicht die Zustellung der E-Mail. Weitere Rollen und Gruppen weist du [nach der Anlage zu](#rollen-und-gruppen-zuweisen).
+**Ergebnis:** Das Konto erscheint in der Benutzerliste und erhält die Rolle **Basic**. Bei einer Einladung bleibt es bis zur Annahme inaktiv. Eine erfolgreiche Anlage bestätigt nicht die Zustellung der E-Mail. Weitere Rollen und Gruppen weist du [nach der Anlage zu](#rollen-und-gruppen-zuweisen).
 
-### Einladung abschließen und Konto freigeben
+<span id="einladung-abschließen-und-konto-freigeben" />
 
-1. Die Person öffnet den Einladungslink und setzt ihr Passwort. Ihre E-Mail-Adresse ist danach bestätigt.
-2. Öffne **Personen → Benutzer**. Suche im Bereich **Registrierungen** das Konto mit **Wartet auf Freigabe**.
-3. Prüfe die Angaben und wähle **Freigeben**. Im Bestätigungsdialog ist eine Begründung optional.
-4. Bestätige mit **Freigeben**.
+### Einladung abschließen
 
-**Ergebnis:** Das Konto wird aktiv. Die Anmeldung ist möglich, wenn auch die übrigen Anmeldebedingungen erfüllt sind, etwa eine vorgeschriebene Zwei-Faktor-Authentifizierung (2FA).
+Die Person öffnet den Einladungslink und legt ihr Passwort fest. Der Link ist
+einmalig verwendbar. Nach der Annahme ist ihre E-Mail-Adresse bestätigt und das
+Konto aktiv. Weitere Anmeldebedingungen wie eine vorgeschriebene
+Zwei-Faktor-Authentifizierung (2FA) gelten weiterhin.
 
-Soll das Konto nicht freigegeben werden, wähle **Ablehnen** und bestätige im Dialog mit einer Begründung. Das Konto bleibt inaktiv; die Begründung wird der Person per E-Mail mitgeteilt. Der Bereich **Registrierungen** wird nur angezeigt, wenn offene Fälle vorliegen.
+Bei älteren Einladungen kann nach der Annahme weiterhin **Wartet auf Freigabe**
+erscheinen. Bearbeite diese Fälle wie unter
+[Offene Registrierungen freigeben](#offene-registrierungen-freigeben) beschrieben.
 
-![Registrierung von Lina Berger mit den Aktionen Freigeben und
-Ablehnen.](./bilder/benutzer-freigabe.png)
+### Einladung erneut senden
+
+Solange die Person ihre Einladung noch nicht angenommen hat, kannst du eine
+offene oder abgelaufene Einladung erneut senden. Prüfe vorher die gespeicherte
+E-Mail-Adresse und den Spam-Ordner.
+
+1. Öffne **Personen → Benutzer** und suche das Konto unter **Offene Registrierungen**.
+2. Wähle **Einladung erneut senden**. Die Aktion findest du auch im Dreipunktmenü der Benutzerzeile.
+3. Die Person öffnet die neue Einladungs-E-Mail und legt ihr Passwort fest.
+
+Zwischen zwei Versandanforderungen müssen mindestens 60 Sekunden liegen. Eine
+Erfolgsmeldung bestätigt nicht die Zustellung. Nach Annahme oder Ablehnung ist
+ein erneuter Versand nicht möglich. Bei älteren Einladungen bleibt eine noch
+erforderliche manuelle Freigabe auch nach erneutem Versand bestehen.
+
+### Offene Registrierungen freigeben
+
+Bei einer Selbstregistrierung **Mit Freigabe** muss die Person zuerst ihre
+E-Mail-Adresse bestätigen. Anschließend entscheidest du über die Freigabe.
+Der folgende Ablauf gilt auch für ältere Einladungen, die nach der Annahme
+weiterhin **Wartet auf Freigabe** anzeigen.
+
+1. Öffne **Personen → Benutzer**. Suche das Konto unter **Offene Registrierungen**. Das Uhrsymbol zeigt **Wartet auf Freigabe**.
+2. Prüfe die Angaben und wähle das Häkchen **Freigeben**. Im Bestätigungsdialog ist eine Begründung optional.
+3. Bestätige mit **Freigeben**.
+
+**Ergebnis:** Das Konto wird aktiv. Die übrigen Anmeldebedingungen gelten weiterhin.
+
+Ein Warnsymbol kennzeichnet bei einer Selbstregistrierung **E-Mail unbestätigt**.
+**Freigeben** bleibt dann deaktiviert. Mit dem Briefsymbol **Bestätigungslink erneut
+senden** kannst du den Versand erneut anfordern. Warte auf die Bestätigung durch
+die Person, bevor du das Konto freigibst. Die Hinweise an den Symbolen erscheinen
+bei Mauszeiger oder Tastaturfokus.
+
+Soll die Person keinen Zugang erhalten, wähle das Kreuz **Ablehnen** und bestätige
+im Dialog mit einer Begründung. Das Konto bleibt inaktiv; die Begründung wird der
+Person per E-Mail mitgeteilt. Du kannst auch eine noch nicht angenommene
+Einladung ablehnen; ihr Link kann danach nicht mehr verwendet werden.
+
+![Offene Registrierung von Mara Keller vor der manuellen Freigabe mit den Aktionen
+Freigeben und Ablehnen.](./bilder/benutzer-freigabe.png)
 
 ## Benutzer verwalten
 
@@ -301,7 +340,7 @@ nicht zählen.
 
 ### Konten deaktivieren und reaktivieren
 
-Eine Deaktivierung sperrt neue Anmeldungen. Bestehende Zugriffe enden nicht sofort. Rollen, Gruppen und Zutrittszuweisungen bleiben erhalten. **Administrator-Konten können nicht deaktiviert werden.** Für dein eigenes Konto bietet die Oberfläche keine Statusänderung an. Für offene Registrierungen gilt der [Freigabeablauf](#einladung-abschlie%C3%9Fen-und-konto-freigeben).
+Eine Deaktivierung sperrt neue Anmeldungen. Bestehende Zugriffe enden nicht sofort. Rollen, Gruppen und Zutrittszuweisungen bleiben erhalten. **Administrator-Konten können nicht deaktiviert werden.** Für dein eigenes Konto bietet die Oberfläche keine Statusänderung an. Für offene Registrierungen gilt der [Freigabeablauf](#offene-registrierungen-freigeben).
 
 1. Öffne in den Benutzerdetails **Sicherheit → Gefahrenbereich**.
 2. Wähle **Benutzer deaktivieren**.
@@ -333,19 +372,16 @@ Buchungs- und Zutrittshistorie sowie Anmeldeereignisse bleiben nach der Löschun
 
 ## Wenn etwas nicht klappt
 
-| Problem                                             | Nächster Schritt                                                                                                         |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Eine Aktion fehlt                                   | Lass deine Berechtigungen für diese Aktion prüfen.                                                                       |
-| Eine Angabe ist bereits vergeben                    | Suche nach dem vorhandenen Konto.                                                                                        |
-| Die Einladung fehlt                                 | Prüfe Spam-Ordner, gespeicherte Adresse und E-Mail-Versand. Eine Erfolgsmeldung bestätigt keine Zustellung.              |
-| Die Anmeldung klappt nicht                          | Prüfe Kontostatus, E-Mail-Bestätigung, 2FA und eine noch offene Freigabe.                                                |
-| Die Löschung wird verhindert                        | Bearbeite die in der Löschvorschau genannten offenen Vorgänge oder Zuständigkeiten und lade die Vorschau danach neu.     |
-| Die Berechtigungsübersicht oder die Metriken fehlen | Lass die zusätzlichen Leserechte für die [Berechtigungsübersicht](#rollen-und-gruppen-zuweisen) oder für Zugänge prüfen. |
+| Problem                                             | Nächster Schritt                                                                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Eine Aktion fehlt                                   | Lass deine Berechtigungen für diese Aktion prüfen.                                                                             |
+| Eine Angabe ist bereits vergeben                    | Suche nach dem vorhandenen Konto.                                                                                              |
+| Die Einladung fehlt oder ist abgelaufen             | Prüfe Spam-Ordner, gespeicherte Adresse und E-Mail-Versand. [Sende die Einladung bei Bedarf erneut](#einladung-erneut-senden). |
+| Die Anmeldung klappt nicht                          | Prüfe Kontostatus, E-Mail-Bestätigung, 2FA und eine noch offene Freigabe.                                                      |
+| Die Löschung wird verhindert                        | Bearbeite die in der Löschvorschau genannten offenen Vorgänge oder Zuständigkeiten und lade die Vorschau danach neu.           |
+| Die Berechtigungsübersicht oder die Metriken fehlen | Lass die zusätzlichen Leserechte für die [Berechtigungsübersicht](#rollen-und-gruppen-zuweisen) oder für Zugänge prüfen.       |
 
 Bei Eingabefehlern bleiben die Angaben erhalten. Korrigiere die markierten Felder entsprechend der Meldung und speichere erneut.
-
-![Passwortbestätigung mit der Meldung, dass die Passwörter nicht
-übereinstimmen.](./bilder/benutzer-anlegen-fehler.png)
 
 <span id="offene-dokumentationsaufgaben" />
 <span id="prüfstand-und-grenzen" />
