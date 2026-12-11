@@ -4,26 +4,21 @@ description: Serverwerte ändern, gesperrte Felder erkennen und die Wirksamkeit 
 ---
 
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
-import einstellungenSuche from './bilder/server-einstellungen-suche-aktuell.png';
 import globaleEinstellungen from './bilder/server-einstellungen-global-aktuell.png';
 
 ## Einstellungen suchen
 
-1. Öffne **Administration → Systemeinstellungen** und wähle
-   **Einstellungen durchsuchen**. Der Dialog heißt **In Einstellungen suchen**.
+1. Öffne **Administration → Systemeinstellungen** und verwende **Suchen** oben in
+   der Seitenleiste. In einer schmalen Ansicht öffnest du die Navigation über
+   die Schaltfläche mit dem Namen des aktuellen Bereichs.
 2. Gib mindestens zwei Zeichen ein, etwa `SMTP`, `TLS` oder `passwordless`.
 3. Wähle einen Treffer oder nutze Pfeiltasten und **Enter**. Die Treffer nennen
-   Abschnitt und Bereichspfad; sie können zu Server- oder Integrationseinstellungen
+   Abschnitt und Bereichspfad. Sie können zu Server- oder Integrationseinstellungen
    führen, für die du Leserechte hast.
 
-<ImageZoom
-  src={einstellungenSuche}
-  alt="Einstellungssuche nach TLS mit Treffern für Broker-Einstellungen und Server-Zertifikate samt Bereichspfad."
-/>
-
-Die Suche funktioniert auch mobil. **Strg + K** beziehungsweise **⌘ + K** öffnet
-den Dialog außerhalb anderer Eingabefelder und Dialoge. **Escape** oder
-**Schließen** beendet die Suche.
+Mit **Strg + K** oder **⌘ + K** erreichst du die Suche direkt, solange der Fokus
+in keinem anderen Eingabefeld oder Dialog liegt. **Suche leeren** oder **Escape**
+zeigt die Bereichsliste wieder an.
 
 Durchsucht werden Titel, Beschreibungen und Synonyme von Seiten und Abschnitten,
 nicht alle Formularfelder oder gespeicherte Werte. Zugangsdaten werden nicht
