@@ -61,6 +61,12 @@ sein. Externe Anschlüsse veröffentlichst du über [Automationen](./automatione
 Freigabe. Die Zuständigkeiten **Kompetenz bestätigen** und **Aufsicht führen**
 erteilen ebenfalls keine allgemeinen Verwaltungs- oder Nutzungsrechte.
 
+Mit **Kompetenzen als Zugriffsfreigabe verwenden** können die hinterlegten
+Kompetenzen eine persönliche oder Gruppenfreigabe ersetzen. Hinterlege dafür
+mindestens eine erforderliche Kompetenz. Alle müssen gültig sein, einschließlich
+der eingestellten Inaktivitätsgrenzen. Eine erforderliche Buchung, Aufsicht und die
+übrigen Zugriffsbedingungen gelten weiterhin. Die Option ist standardmäßig aus.
+
 </Step>
 
 <Step>
@@ -94,16 +100,13 @@ braucht mindestens einen dieser Eingänge und den erforderlichen Aktor.
    **Web- & QR-Code-Zugang aktivieren**.
    Ohne vorhandenen Punkt wird ein zunächst inaktiver Punkt angelegt.
 2. Prüfe die im Dialog genannten offenen Voraussetzungen. Über
-   **Zugangspunkt bearbeiten**, **Zugriffsregel öffnen** und **Aktoren anzeigen**
-   erreichst du die vorhandenen Einstellungen. Ordne der Maschine einen
-   Freigabeaktor zu und aktiviere Zugangspunkt und Zugriffsregel ausdrücklich.
-   **Webzugang aktiviert** bedeutet nicht, dass diese Einrichtung abgeschlossen ist.
-   Die angezeigten Nutzungsmöglichkeiten kommen vom Backend und gelten für dein
-   angemeldetes Konto. Ist in der Zugriffsregel eine Aktorrolle vorgegeben, muss
+   **Zugangspunkt bearbeiten** und **Zugriffsregel öffnen** erreichst du die
+   Einstellungen zur Aktivierung. Ordne im Hardwaremodus unter **Technik** den
+   Freigabeaktor zu. Ist in der Zugriffsregel eine Aktorrolle vorgegeben, muss
    sie am Zugangspunkt zugeordnet sein. Ohne diese Vorgabe berücksichtigt das
    Backend den **Dauerausgang** der Ressource, sofern der Anschluss Sitzungen
-   unterstützt und erreichbar ist. Eine fehlende persönliche Freigabe ist kein
-   Beleg für einen fehlenden Aktor. Beim späteren Start wird erneut geprüft.
+   unterstützt und erreichbar ist. Beim Start der Nutzung prüft das Backend die
+   Voraussetzungen für das angemeldete Konto.
 3. Nach der Aktivierung steht der QR-Eintrag zugeklappt bei **Leser & QR-Code**.
    Klappe ihn mit dem Pfeil links neben dem QR-Symbol auf, um den Zugangslink zu sehen.
    Mit dem Kopiericon rechts im Feld kopierst du ihn. **QR-Code anzeigen** öffnet die Vorschau.
