@@ -132,10 +132,12 @@ QR-Links benötigen eine Standalone-Installation mit festem Backend und eine
 konfigurierte Webadresse, die vom Handy erreichbar ist. Eine Standortadresse
 kann den Zugang auf das Standort-WLAN begrenzen. Fehlt die Adresse oder ist sie
 ungeeignet, zeigt Mardu einen Hinweis statt eines QR-Codes. Die Installation
-verwendet dafür im Docker-Compose-Setup die Umgebungsvariable `WEB_PUBLIC_URL`.
-Bei einem eigenen Frontend-Build heißt sie `NEXT_PUBLIC_APP_BASE_URL`.
-Die Adresse wird beim Build übernommen; nach einer Änderung das Web-Image neu
-bauen. Sie wird nicht im Ressourcenformular eingestellt. Der lokale Standard
+setzt im Plattform-Compose die Umgebungsvariable `WEB_PUBLIC_URL` anhand von
+`DOMAIN`. Erstelle den Webcontainer nach einer Änderung neu und lade das Dashboard
+neu. Prüfe bei einem Domainwechsel auch Reverse Proxy und Anmeldeadresse.
+Nur wenn `WEB_PUBLIC_URL` fehlt oder leer ist, verwendet Mardu die beim Build
+gesetzte Adresse `NEXT_PUBLIC_APP_BASE_URL`. Eine Änderung dieses Build-Wertes
+erfordert ein neues Image. Der lokale Standard
 `http://localhost:3000` funktioniert nur auf dem jeweiligen Gerät und wird daher
 für QR-Codes abgewiesen. Ändere die Adresse vor dem Drucken dauerhafter Aufkleber.
 
